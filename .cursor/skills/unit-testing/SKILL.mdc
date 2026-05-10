@@ -1,0 +1,34 @@
+# Skill: Unit testing - Application and domain
+
+## When to invoke
+
+Any time you write or modify handlers (command, query, event) or domain or domain aggregate in `src/modules/`
+
+# Stack
+
+    - Framework: Jest (`jest.config.ts` at root) - `*.spec.ts` files
+    - Test runner `pnpm test` (unit only, skip e2e)
+    - Approach: Outside in, Application handlers tested first; domain tested for non-trivial invariants
+    - Tests double: Stubs and Spy classes only. NO jest.mock(), NO jest.fn()
+    - Data: `MotherCreator` (faker-backed) from `test/helpers/mother-creator.ts`
+
+# Directory layout
+
+``
+test/modules/<bounded-context>/unit/
+    domain
+        <aggregate>/
+            <aggregate>.aggregate.spec.ts    <- domain invariants
+            <aggregate>.aggregate.mother.ts  <- domain Mother
+    application
+        <aggregate>/
+            command/<command-name>/
+                <command>.handler.spec.ts
+            query/<query-name>/
+                <query>.handler.spec.ts
+            __stubs__/
+                <entity>.repository.stub.ts
+                <port>.port.stub.ts      <- One stub per port interface
+``
+
+# Stub structure (implement the interface, track calls, allow configuration)

@@ -1,0 +1,34 @@
+# Use case (hexagonal, reusable)
+
+## rules you must read
+
+1) **`.cursor/RULES_LOCATION.MD`** - index of this repo's '.cursor/rules'
+2) For the procedure and merge strategy: **`.cursor/rules/development-workflow.mdc`**
+3) **Layer specific** (Open only for the layer you touch):
+    - **`.cursor/rules/core-principles.mdc`**
+    - **`.cursor/rules/api-layer.mdc`**
+    - **`.cursor/rules/application-command.mdc`** / **`.cursor/rules/application-query.mdc`**
+    - **`.cursor/rules/domain-layer.mdc`**
+    - **`.cursor/rules/infrastructure-persistence.mdc`**
+    - **`.cursor/rules/database-migrations.mdc`** (When persistance change)
+    - **`.cursor/rules/testing-unit.mdc`** / **`.cursor/rules/testing-e2e.mdc`**
+
+
+## Compressed flow (commands)
+
+**Request path:** `Controller -> CommandBus/QueryBus -> Command/Query -> Handler -> Domain (aggregates) -> Repository port (Symbol) -> Infrastructure (ORM, mapper) -> DB`
+    - One Controller per HTTP Operation; feature kebab-case folder, DTOs colocated. First endpoint in a new feature: askl the user for the folder name (api-layer.mdc)
+    - Repository/reader interfaces: domain or application as per the modules; tokens as Symbol('name').
+
+## Compressed flow (queries)
+
+See `development-workflow.mdc`: Query + Result + reader interface, then E2E/controller/handler/reader/migrations as needed.
+
+## Testing posture 
+
+**Handler unit tests** (stubs) = primary for business paths and edge cases
+**E2E** = contract + a few status codes, not every branch (`development workflow.mdc`).
+
+## Perks-specific
+
+The work is under `src/modules/perks`, prefer the **`/perks-domain`** and **`/perks-rapid-slice`** skills for domain and path specifics.
